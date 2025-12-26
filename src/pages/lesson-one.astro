@@ -1,0 +1,55 @@
+---
+import { string } from "astro:schema";
+
+const str = "Zanur";
+const num = 42;
+const obj = {
+  name: str,
+  age: num,
+  fav: ["astro", "react", "vue"],
+};
+
+let isVisible = true;
+
+const res = await fetch("https://jsonplaceholder.typicode.com/users");
+const data = await res.json();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Astro</title>
+  </head>
+  <body>
+    <h1>{str}</h1>
+
+    {isVisible && <p>Hello</p>}
+    {
+      isVisible ? (
+        <h2>{obj.fav[1].toUpperCase()}</h2>
+      ) : (
+        <h2>{obj.fav[0].toUpperCase()}</h2>
+      )
+    }
+    <i>{obj.fav[isVisible ? 1 : 0]}</i>
+    <br />
+    <ul>
+      {obj.fav.map((framework) => <li>{framework}</li>)}
+    </ul>
+    <ul>
+      {
+        data.map((user: { id: number; name: string; email: string }) => (
+          <li>
+            <h4>{user.name}</h4>
+            <i>
+              {user.id} - {user.email}
+            </i>
+          </li>
+        ))
+      }
+    </ul>
+  </body>
+</html>
